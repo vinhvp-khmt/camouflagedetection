@@ -13,8 +13,21 @@ streamlit run app.py
 The app downloads the model from:
 
 ```text
-https://huggingface.co/datasets/vancevo/best_pt/resolve/main/stage2_best.pt
+https://huggingface.co/datasets/vancevo/stage4_best_pt/resolve/main/stage4_1024_best.pt
 ```
+
+By default, the checkpoint is cached at:
+
+```text
+streamlit_app/model_cache/stage4_1024_best.pt
+```
+
+## Navigation
+
+- Project info: COD10K-v3 context, YOLO26/SAM2 pipeline, and team details.
+- Analysis results: fair evaluation by stage, YOLO/SAM2/SAHI ablation, and SOTA positioning.
+- Training stages: progressive-resolution training plan from Stage 1 to the final Stage 4 checkpoint.
+- AI demo: upload an image/video and run segmentation inference.
 
 ## Deploy To Streamlit Community Cloud
 
