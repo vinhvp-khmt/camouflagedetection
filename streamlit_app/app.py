@@ -72,7 +72,7 @@ def render_output(path: Path, media_type: str) -> None:
         st.video(str(path))
 
 
-def render_download(path: Path) -> None:
+def render_download(path: Path, key: str | None = None) -> None:
     mime = "video/mp4" if path.suffix.lower() == ".mp4" else "image/png"
     st.download_button(
         "Download output",
@@ -80,6 +80,7 @@ def render_download(path: Path) -> None:
         file_name=path.name,
         mime=mime,
         use_container_width=True,
+        key=key,
     )
 
 
@@ -181,7 +182,7 @@ with tabs[0]:
 
                     render_output(output_path, media_type)
                     render_metrics(metadata)
-                    render_download(output_path)
+                    render_download(output_path, key="download_process")
                     st.success("Saved to history.")
                 except Exception as exc:
                     st.error(f"Processing failed: {type(exc).__name__}: {exc}")
@@ -197,4 +198,4 @@ with tabs[1]:
             with st.expander(label, expanded=False):
                 render_output(item.output_path, item.media_type)
                 render_metrics(item.metadata)
-                render_download(item.output_path)
+                render_download(item.output_path, key=f"download_history_{item.run_id}")
